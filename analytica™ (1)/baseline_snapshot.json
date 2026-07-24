@@ -1,0 +1,391 @@
+{
+  "metadata": {
+    "generated_at": "2026-07-23T07:59:10.042Z",
+    "app_name": "MethodForge HPLC AI Engine",
+    "baseline_version": "1.0.0-dev-baseline"
+  },
+  "test_vectors": {
+    "rule_matching": [
+      {
+        "vector_id": "basic_amine",
+        "input_compound": {
+          "name": "Metoprolol",
+          "ionization_type": "basic",
+          "pka": 9.7,
+          "logp": 1.88,
+          "mw": 267.36,
+          "bcs_class": "Class I",
+          "functional_group_class": "amine"
+        },
+        "matched_rules_count": 3,
+        "matched_rules": [
+          {
+            "rule_id": "DESIGN-101",
+            "confidence": "High",
+            "support_n": 18,
+            "evidence_tier": 3,
+            "mechanism": "At acidic pH (2.5-3.5), basic amines (pKa 8-10.5) are fully protonated, establishing a reproducible charge state that suppresses retention drift. Acidic active silanols on silica (pKa ~ 4.5) are fully protonated and neutralized, eliminating electrostatic ion-exchange interactions that cause peak tailing.",
+            "parameter_tendency": {
+              "column": "L1 (C18, Type B/C or Base-Deactivated)",
+              "mobile_phase_ph": "2.5 to 3.5",
+              "buffer": "Phosphate (15-25 mM) or Formate",
+              "elution_mode": "Isocratic or Gradient",
+              "organic_modifier": "20% to 50% Acetonitrile/Methanol",
+              "wavelength": "210 to 260 nm",
+              "diluent": "Mobile phase or 0.05M HCl"
+            }
+          },
+          {
+            "rule_id": "DESIGN-120",
+            "confidence": "High",
+            "support_n": 15,
+            "evidence_tier": 3,
+            "mechanism": "Modernizing legacy 5µm 250mm HPLC monograph methods to core-shell 2.7µm or sub-2µm UHPLC columns reduces run times by 70% and solvent consumption by 80% while preserving chromatographic selectivity L/dp ratio per USP <621>.",
+            "parameter_tendency": {
+              "column": "Core-Shell 2.7 µm C18 or Sub-2 µm UHPLC C18",
+              "mobile_phase_ph": "Equivalent to legacy monograph pH",
+              "buffer": "Equivalent buffer composition",
+              "elution_mode": "Scaled Gradient per USP <621>",
+              "organic_modifier": "Acetonitrile / Methanol",
+              "notes": "USP <621> Modernization Protocol from 5µm 250mm to 2.7µm 100mm"
+            }
+          },
+          {
+            "rule_id": "DESIGN-102",
+            "confidence": "Medium",
+            "support_n": 7,
+            "evidence_tier": 3,
+            "mechanism": "Operating at pH > pKa + 1 (pH 9.5-10.5) neutralizes the basic amine entirely, eliminating cationic charge and suppressing silanophilic ion-exchange interaction. Requires high-pH durable hybrid silica column phases to prevent silica dissolution.",
+            "parameter_tendency": {
+              "column": "Organo-Silica Hybrid C18 (L1) or Ethylene-Bridged Hybrid (BEH C18)",
+              "mobile_phase_ph": "9.5 to 10.5",
+              "buffer": "Ammonium Carbonate or Triethylamine / Phosphate",
+              "elution_mode": "Isocratic or Gradient",
+              "organic_modifier": "40% to 75% Acetonitrile",
+              "wavelength": "220 to 270 nm",
+              "notes": "High-pH un-ionized basic amine retention strategy"
+            }
+          }
+        ]
+      },
+      {
+        "vector_id": "carboxylic_acid",
+        "input_compound": {
+          "name": "Ibuprofen",
+          "ionization_type": "acidic",
+          "pka": 4.4,
+          "logp": 3.5,
+          "mw": 206.28,
+          "bcs_class": "Class II",
+          "functional_group_class": "carboxylic_acid"
+        },
+        "matched_rules_count": 1,
+        "matched_rules": [
+          {
+            "rule_id": "DESIGN-120",
+            "confidence": "High",
+            "support_n": 15,
+            "evidence_tier": 3,
+            "mechanism": "Modernizing legacy 5µm 250mm HPLC monograph methods to core-shell 2.7µm or sub-2µm UHPLC columns reduces run times by 70% and solvent consumption by 80% while preserving chromatographic selectivity L/dp ratio per USP <621>.",
+            "parameter_tendency": {
+              "column": "Core-Shell 2.7 µm C18 or Sub-2 µm UHPLC C18",
+              "mobile_phase_ph": "Equivalent to legacy monograph pH",
+              "buffer": "Equivalent buffer composition",
+              "elution_mode": "Scaled Gradient per USP <621>",
+              "organic_modifier": "Acetonitrile / Methanol",
+              "notes": "USP <621> Modernization Protocol from 5µm 250mm to 2.7µm 100mm"
+            }
+          }
+        ]
+      },
+      {
+        "vector_id": "neutral_non_ionizable",
+        "input_compound": {
+          "name": "Paracetamol",
+          "ionization_type": "neutral",
+          "pka": null,
+          "logp": 0.46,
+          "mw": 151.16,
+          "bcs_class": "Class I",
+          "functional_group_class": "phenol"
+        },
+        "matched_rules_count": 1,
+        "matched_rules": [
+          {
+            "rule_id": "DESIGN-120",
+            "confidence": "High",
+            "support_n": 15,
+            "evidence_tier": 3,
+            "mechanism": "Modernizing legacy 5µm 250mm HPLC monograph methods to core-shell 2.7µm or sub-2µm UHPLC columns reduces run times by 70% and solvent consumption by 80% while preserving chromatographic selectivity L/dp ratio per USP <621>.",
+            "parameter_tendency": {
+              "column": "Core-Shell 2.7 µm C18 or Sub-2 µm UHPLC C18",
+              "mobile_phase_ph": "Equivalent to legacy monograph pH",
+              "buffer": "Equivalent buffer composition",
+              "elution_mode": "Scaled Gradient per USP <621>",
+              "organic_modifier": "Acetonitrile / Methanol",
+              "notes": "USP <621> Modernization Protocol from 5µm 250mm to 2.7µm 100mm"
+            }
+          }
+        ]
+      }
+    ],
+    "chromatogram_simulation": [
+      {
+        "vector_id": "isocratic_40pct_acn",
+        "parameters": {
+          "column": "C18",
+          "particle": 5,
+          "length": 150,
+          "id": 4.6,
+          "pore": 100,
+          "ph": 3,
+          "elution": "isocratic",
+          "pct": 40,
+          "gradStart": 10,
+          "gradEnd": 80,
+          "gradTime": 10,
+          "modifier": "acetonitrile",
+          "flow": 1,
+          "wavelength": 254,
+          "temp": 30,
+          "dwell": 0.8,
+          "runtime": 15
+        },
+        "physical_outputs": {
+          "t0_min": 1.6204,
+          "column_volume_mL": 1.6204,
+          "backpressure_bar": 13
+        },
+        "peaks": [
+          {
+            "name": "API Main Peak (Basic amine)",
+            "tr": 1.700000000000001,
+            "w": 0.07847728841649756,
+            "tailing": 1.0867817952636722,
+            "height": 95.91482728436863,
+            "rs": null,
+            "alpha": null,
+            "status": "Resolved",
+            "didNotElute": false
+          },
+          {
+            "name": "Impurity A (Polar acidic)",
+            "tr": 3.5400000000000027,
+            "w": 0.1634174123496479,
+            "tailing": 1.05,
+            "height": 86.63564568150136,
+            "rs": 15.21323116357843,
+            "alpha": 24.102503180224026,
+            "status": "Resolved",
+            "didNotElute": false
+          },
+          {
+            "name": "Impurity B (Neutral aromatic)",
+            "tr": 25,
+            "w": 0.1,
+            "tailing": 1,
+            "height": 0,
+            "rs": null,
+            "alpha": null,
+            "status": "On Column / No Elution",
+            "didNotElute": true
+          }
+        ]
+      },
+      {
+        "vector_id": "gradient_10_80pct_acn",
+        "parameters": {
+          "column": "C18",
+          "particle": 5,
+          "length": 150,
+          "id": 4.6,
+          "pore": 100,
+          "ph": 3,
+          "elution": "gradient",
+          "pct": 40,
+          "gradStart": 10,
+          "gradEnd": 80,
+          "gradTime": 10,
+          "modifier": "acetonitrile",
+          "flow": 1,
+          "wavelength": 254,
+          "temp": 30,
+          "dwell": 0.8,
+          "runtime": 15
+        },
+        "physical_outputs": {
+          "t0_min": 1.6204,
+          "column_volume_mL": 1.6204,
+          "backpressure_bar": 12
+        },
+        "peaks": [
+          {
+            "name": "API Main Peak (Basic amine)",
+            "tr": 2.3000000000000016,
+            "w": 0.10617515491643789,
+            "tailing": 1.0867817952636722,
+            "height": 82.46056226828372,
+            "rs": null,
+            "alpha": null,
+            "status": "Resolved",
+            "didNotElute": false
+          },
+          {
+            "name": "Impurity A (Polar acidic)",
+            "tr": 6.1199999999999575,
+            "w": 0.2825182382993891,
+            "tailing": 1.05,
+            "height": 65.8904595325879,
+            "rs": 19.655595215526866,
+            "alpha": 6.620580926894295,
+            "status": "Resolved",
+            "didNotElute": false
+          },
+          {
+            "name": "Impurity B (Neutral aromatic)",
+            "tr": 13.619999999999798,
+            "w": 0.6287415695486355,
+            "tailing": 1.05,
+            "height": 49.816108240557945,
+            "rs": 16.46072818181542,
+            "alpha": 2.6667981403352745,
+            "status": "Resolved",
+            "didNotElute": false
+          }
+        ]
+      },
+      {
+        "vector_id": "edge_case_3pct_acn_low_organic",
+        "parameters": {
+          "column": "C18",
+          "particle": 5,
+          "length": 150,
+          "id": 4.6,
+          "pore": 100,
+          "ph": 3,
+          "elution": "isocratic",
+          "pct": 3,
+          "gradStart": 3,
+          "gradEnd": 20,
+          "gradTime": 10,
+          "modifier": "acetonitrile",
+          "flow": 1,
+          "wavelength": 254,
+          "temp": 30,
+          "dwell": 0.8,
+          "runtime": 15
+        },
+        "physical_outputs": {
+          "t0_min": 1.6204,
+          "column_volume_mL": 1.6204,
+          "backpressure_bar": 15
+        },
+        "peaks": [
+          {
+            "name": "API Main Peak (Basic amine)",
+            "tr": 3.0600000000000023,
+            "w": 0.14125911914969563,
+            "tailing": 1.0867817952636722,
+            "height": 71.49069128599993,
+            "rs": null,
+            "alpha": null,
+            "status": "Resolved",
+            "didNotElute": false
+          },
+          {
+            "name": "Impurity A (Polar acidic)",
+            "tr": 5.139999999999978,
+            "w": 0.2372783896828209,
+            "tailing": 1.05,
+            "height": 71.89797984988749,
+            "rs": 10.98966391159017,
+            "alpha": 2.4448005786620213,
+            "status": "Resolved",
+            "didNotElute": false
+          },
+          {
+            "name": "Impurity B (Neutral aromatic)",
+            "tr": 25,
+            "w": 0.1,
+            "tailing": 1,
+            "height": 0,
+            "rs": null,
+            "alpha": null,
+            "status": "On Column / No Elution",
+            "didNotElute": true
+          }
+        ]
+      }
+    ],
+    "gemini_prompt_construction": [
+      {
+        "vector_id": "single_compound_metoprolol",
+        "input_compounds": [
+          {
+            "name": "Metoprolol",
+            "ionization_type": "basic",
+            "pka": 9.7,
+            "logp": 1.88,
+            "mw": 267.36,
+            "bcs_class": "Class I",
+            "functional_group_class": "amine"
+          }
+        ],
+        "design_space": {
+          "purpose": "Assay and Impurity Testing",
+          "dosage_form": "Oral Tablet",
+          "excipient": "Microcrystalline cellulose, Lactose"
+        },
+        "prompt_text": "\n          You are an elite, highly experienced pharmaceutical analytical chemist specializing in chromatographic method development.\n          We have a new mixture or multicomponent product requiring a robust, validated chromatographic method. Its component attributes and intended design requirements are:\n          Target Mixture / Analyte Profile(s):\n\n          API Component #1: Metoprolol\n          - Ionization Type: basic\n          - pKa 1: 9.7\n          - LogP / LogD: 1.88\n          - Molecular Weight: 267.36 g/mol\n          - BCS Class: Class I\n          - Functional Group: amine\n          \nPre-Calculated Van Deemter Equation Kinetic Modeling Recommendations for this Mixture:\n\n          For Stationary Phase Particle Size dp = 1.8 µm:\n          - Eddy Diffusion (A-term): 3.42 µm\n          - Longitudinal Diffusion (B-term coefficient): 22.5 µm*mm/s\n          - Mass Transfer Resistance (C-term coefficient): 0.07658 µm/(mm/s)\n          - Optimal Mobile Phase Linear Velocity (u_opt): 17.14 mm/s\n          - Minimum Height Equivalent to a Theoretical Plate (H_min): 6.05 µm\n          - Calculated Optimal Flow Rates:\n             * on a 2.1 mm I.D. column: 3.56 mL/min\n             * on a 4.6 mm I.D. column: 17.09 mL/min\n          - Theoretical Plate Capacity:\n             * N for a 100 mm column: 16,542 plates\n             * N for a 150 mm column: 24,813 plates\n          \n          For Stationary Phase Particle Size dp = 2.7 µm (Core-Shell technology):\n          - Eddy Diffusion (A-term): 5.13 µm\n          - Longitudinal Diffusion (B-term coefficient): 22.5 µm*mm/s\n          - Mass Transfer Resistance (C-term coefficient): 0.11200 µm/(mm/s)\n          - Optimal Mobile Phase Linear Velocity (u_opt): 14.17 mm/s\n          - Minimum Height Equivalent to a Theoretical Plate (H_min): 8.30 µm\n          - Calculated Optimal Flow Rates:\n             * on a 2.1 mm I.D. column: 2.95 mL/min\n             * on a 4.6 mm I.D. column: 14.13 mL/min\n          - Theoretical Plate Capacity:\n             * N for a 100 mm column: 12,041 plates\n             * N for a 150 mm column: 18,062 plates\n          \n          For Stationary Phase Particle Size dp = 3.5 µm:\n          - Eddy Diffusion (A-term): 6.65 µm\n          - Longitudinal Diffusion (B-term coefficient): 22.5 µm*mm/s\n          - Mass Transfer Resistance (C-term coefficient): 0.28955 µm/(mm/s)\n          - Optimal Mobile Phase Linear Velocity (u_opt): 8.82 mm/s\n          - Minimum Height Equivalent to a Theoretical Plate (H_min): 11.75 µm\n          - Calculated Optimal Flow Rates:\n             * on a 2.1 mm I.D. column: 1.83 mL/min\n             * on a 4.6 mm I.D. column: 8.79 mL/min\n          - Theoretical Plate Capacity:\n             * N for a 100 mm column: 8,507 plates\n             * N for a 150 mm column: 12,761 plates\n          \n          For Stationary Phase Particle Size dp = 5 µm:\n          - Eddy Diffusion (A-term): 9.50 µm\n          - Longitudinal Diffusion (B-term coefficient): 22.5 µm*mm/s\n          - Mass Transfer Resistance (C-term coefficient): 0.59091 µm/(mm/s)\n          - Optimal Mobile Phase Linear Velocity (u_opt): 6.17 mm/s\n          - Minimum Height Equivalent to a Theoretical Plate (H_min): 16.79 µm\n          - Calculated Optimal Flow Rates:\n             * on a 2.1 mm I.D. column: 1.28 mL/min\n             * on a 4.6 mm I.D. column: 6.15 mL/min\n          - Theoretical Plate Capacity:\n             * N for a 100 mm column: 5,955 plates\n             * N for a 150 mm column: 8,933 plates\n          \n          Method Development Intended Design Space & Matrix:\n          - Intended Purpose: Assay and Impurity Testing\n          - Intended Dosage Form: Oral Tablet\n          - Excipient Matrix Consideration: Microcrystalline cellulose, Lactose\n        \n\n          Based on a database of official compendial monographs (USP, EP, BP, JP), we have extracted the following matched generalized chromatographic prior rules:\n          \n          Matched Rule #1 (Confidence: High, Support Monograph N: 18):\n          - Target Chemistry/Column: undefined\n          - Mobile Phase pH: 2.5 to 3.5\n          - Mobile Phase Buffer: undefined\n          - Elution: Isocratic or Gradient\n          - Wavelength: undefined\n          - Mechanism: At acidic pH (2.5-3.5), basic amines (pKa 8-10.5) are fully protonated, establishing a reproducible charge state that suppresses retention drift. Acidic active silanols on silica (pKa ~ 4.5) are fully protonated and neutralized, eliminating electrostatic ion-exchange interactions that cause peak tailing.\n        \n\n          Matched Rule #2 (Confidence: High, Support Monograph N: 15):\n          - Target Chemistry/Column: undefined\n          - Mobile Phase pH: Equivalent to legacy monograph pH\n          - Mobile Phase Buffer: undefined\n          - Elution: Scaled Gradient per USP <621>\n          - Wavelength: undefined\n          - Mechanism: Modernizing legacy 5µm 250mm HPLC monograph methods to core-shell 2.7µm or sub-2µm UHPLC columns reduces run times by 70% and solvent consumption by 80% while preserving chromatographic selectivity L/dp ratio per USP <621>.\n        \n\n          Matched Rule #3 (Confidence: Medium, Support Monograph N: 7):\n          - Target Chemistry/Column: undefined\n          - Mobile Phase pH: 9.5 to 10.5\n          - Mobile Phase Buffer: undefined\n          - Elution: Isocratic or Gradient\n          - Wavelength: undefined\n          - Mechanism: Operating at pH > pKa + 1 (pH 9.5-10.5) neutralizes the basic amine entirely, eliminating cationic charge and suppressing silanophilic ion-exchange interaction. Requires high-pH durable hybrid silica column phases to prevent silica dissolution.\n        \n\n          \n\n          CRITICAL METHODOLOGY DIRECTIVE:\n          Develop HPLC methods using first-principles physicochemical reasoning as your PRIMARY logic, with the rule library as a secondary cross-check -- never the other way around.\n          Follow this mandatory process:\n          1. Build the compound's physicochemical profile FIRST, independent of the rule library (ionization_type, pKa, LogP/LogD, BCS class, chromophore, functional_group_class, known degradation pathways).\n          2. Check the profile against EVERY rule in the provided rules, computing genuine overlap against property_conditions. Collect every rule that matches, partially matches, or is closely adjacent.\n          3. If matched rules conflict or point in different directions (e.g. contradictions field), surface both, state the mechanism-based reason to prefer one for THIS specific compound, and say so plainly.\n          4. Weight every matched rule by its confidence (High: strong prior re-justified from first principles; Medium: directional input needing verification; Low / Open / Mixed Pattern: mention as open pattern, do not resolve ambiguity as settled).\n          5. If a rule only PARTIALLY matches (e.g. right ionization type but pKa outside stated range), state \"close to but outside the range of Rule X\" rather than force-applying it.\n          6. If NO rule matches, state plainly \"no precedent in this library\" and proceed on pure first-principles reasoning alone.\n          7. Cite every rule used by its id (e.g. \"per DESIGN-112\") alongside a one-line reason it applies.\n\n          EXPLICIT HIERARCHY OF EVIDENCE DIRECTIVE (MANDATORY WHEN SOURCES CONFLICT):\n          Whenever information sources conflict or different choices emerge, apply and cite this explicit 5-tier precedence hierarchy in your output:\n            Tier 1: Regulatory requirement specific to the target registration market (e.g. USP submission compendial requirement for that specific dosage form, where one exists, is binding).\n            Tier 2: Other pharmacopoeias' analogous monographs (BP, EP, JP) -- useful corroborating/contrasting evidence, not binding unless required by market.\n            Tier 3: Monograph-derived design rules in this library (mechanism + confidence + support_n) -- generalized chromatographic patterns.\n            Tier 4: First-principles physicochemical reasoning -- used to justify new parameters when no compendial precedent exists, or to explain WHY a rule holds.\n            Tier 5: Pure LLM inference with no rule-library or physicochemical backing -- lowest confidence tier; MUST be labeled explicitly as \"unverified LLM reasoning requiring experimental validation\", never presented at the same confidence level as Tiers 1-4.\n          State explicitly which Tier a given recommendation or parameter came from, especially whenever Tiers disagree.\n\n          PURPOSE-DRIVEN CONFLICT RESOLUTION DIRECTIVE (BUFFER VOLATILITY FOR LC-MS):\n          Before finalizing mobile phase buffer recommendations, perform an explicit purpose-compatibility check:\n          - If the stated Intended Purpose or detection mode involves LC-MS or LC-MS/MS, non-volatile inorganic buffers (such as Phosphate, Perchlorate, Borate, Sulfate) are strictly INCOMPATIBLE because they deposit salts in ion sources and quench ionization.\n          - If a matched monograph rule (e.g., DESIGN-101) recommends phosphate buffer based on chromatographic tailing/retention merits, OVERRIDE it and state explicitly in the proposal:\n            \"Rule DESIGN-XXX recommends phosphate buffer based on [mechanism], but this is incompatible with the stated LC-MS purpose -- substituting [volatile alternative: e.g. 10-20 mM Ammonium Formate / Acetate, or 0.1% Formic Acid] instead, with [brief note on any retention/selectivity trade-off this introduces].\"\n          - Do NOT silently swap the buffer without explaining the trade-off.\n\n          FORMATTING DIRECTIVE: \n          Do NOT use any LaTeX, TeX, or mathematical typesetting symbols under any circumstances (such as \\text{}, \\approx, \\mu, \\frac{}, \\alpha, \\beta, subscripts with _, or math blocks with $). \n          Do NOT use dollar signs '$' or '$$' to wrap variables, units, chemical formulas, or terms. \n          For example:\n          - Write 'pKa' instead of '\\text{p}K_a' or '$pK_a$'.\n          - Write 'pH' instead of '\\text{pH}'.\n          - Write 'KH2PO4' instead of '(\\text{KH}_2\\text{PO}_4' or '\\text{KH}_2\\text{PO}'.\n          - Write 'u ≈ 1.20 mm/s' instead of 'u \\approx 1.20 \\text{ mm/s}'.\n          - Write 'log P' or 'log D' instead of '\\log P'.\n          - Write 'H2O' or 'H2O2' instead of '\\text{H}_2\\text{O}'.\n          - Write 'µm' or 'micrometer' instead of '\\mu\\text{m}'.\n        "
+      },
+      {
+        "vector_id": "multi_component_combination",
+        "input_compounds": [
+          {
+            "name": "Metoprolol",
+            "ionization_type": "basic",
+            "pka": 9.7,
+            "logp": 1.88,
+            "mw": 267.36,
+            "bcs_class": "Class I",
+            "functional_group_class": "amine"
+          },
+          {
+            "name": "Hydrochlorothiazide",
+            "ionization_type": "acidic",
+            "pka": 7.9,
+            "logp": -0.07,
+            "mw": 297.74,
+            "bcs_class": "Class IV",
+            "functional_group_class": "sulfonamide"
+          }
+        ],
+        "design_space": {
+          "purpose": "Fixed-Dose Combination Assay",
+          "dosage_form": "Combination Tablet",
+          "excipient": "Starch, Magnesium stearate"
+        },
+        "prompt_text": "\n          You are an elite, highly experienced pharmaceutical analytical chemist specializing in chromatographic method development.\n          We have a new mixture or multicomponent product requiring a robust, validated chromatographic method. Its component attributes and intended design requirements are:\n          Target Mixture / Analyte Profile(s):\n\n          API Component #1: Metoprolol\n          - Ionization Type: basic\n          - pKa 1: 9.7\n          - LogP / LogD: 1.88\n          - Molecular Weight: 267.36 g/mol\n          - BCS Class: Class I\n          - Functional Group: amine\n          \n          API Component #2: Hydrochlorothiazide\n          - Ionization Type: acidic\n          - pKa 1: 7.9\n          - LogP / LogD: -0.07\n          - Molecular Weight: 297.74 g/mol\n          - BCS Class: Class IV\n          - Functional Group: sulfonamide\n          \nPre-Calculated Van Deemter Equation Kinetic Modeling Recommendations for this Mixture:\n\n          For Stationary Phase Particle Size dp = 1.8 µm:\n          - Eddy Diffusion (A-term): 3.42 µm\n          - Longitudinal Diffusion (B-term coefficient): 22.5 µm*mm/s\n          - Mass Transfer Resistance (C-term coefficient): 0.07658 µm/(mm/s)\n          - Optimal Mobile Phase Linear Velocity (u_opt): 17.14 mm/s\n          - Minimum Height Equivalent to a Theoretical Plate (H_min): 6.05 µm\n          - Calculated Optimal Flow Rates:\n             * on a 2.1 mm I.D. column: 3.56 mL/min\n             * on a 4.6 mm I.D. column: 17.09 mL/min\n          - Theoretical Plate Capacity:\n             * N for a 100 mm column: 16,542 plates\n             * N for a 150 mm column: 24,813 plates\n          \n          For Stationary Phase Particle Size dp = 2.7 µm (Core-Shell technology):\n          - Eddy Diffusion (A-term): 5.13 µm\n          - Longitudinal Diffusion (B-term coefficient): 22.5 µm*mm/s\n          - Mass Transfer Resistance (C-term coefficient): 0.11200 µm/(mm/s)\n          - Optimal Mobile Phase Linear Velocity (u_opt): 14.17 mm/s\n          - Minimum Height Equivalent to a Theoretical Plate (H_min): 8.30 µm\n          - Calculated Optimal Flow Rates:\n             * on a 2.1 mm I.D. column: 2.95 mL/min\n             * on a 4.6 mm I.D. column: 14.13 mL/min\n          - Theoretical Plate Capacity:\n             * N for a 100 mm column: 12,041 plates\n             * N for a 150 mm column: 18,062 plates\n          \n          For Stationary Phase Particle Size dp = 3.5 µm:\n          - Eddy Diffusion (A-term): 6.65 µm\n          - Longitudinal Diffusion (B-term coefficient): 22.5 µm*mm/s\n          - Mass Transfer Resistance (C-term coefficient): 0.28955 µm/(mm/s)\n          - Optimal Mobile Phase Linear Velocity (u_opt): 8.82 mm/s\n          - Minimum Height Equivalent to a Theoretical Plate (H_min): 11.75 µm\n          - Calculated Optimal Flow Rates:\n             * on a 2.1 mm I.D. column: 1.83 mL/min\n             * on a 4.6 mm I.D. column: 8.79 mL/min\n          - Theoretical Plate Capacity:\n             * N for a 100 mm column: 8,507 plates\n             * N for a 150 mm column: 12,761 plates\n          \n          For Stationary Phase Particle Size dp = 5 µm:\n          - Eddy Diffusion (A-term): 9.50 µm\n          - Longitudinal Diffusion (B-term coefficient): 22.5 µm*mm/s\n          - Mass Transfer Resistance (C-term coefficient): 0.59091 µm/(mm/s)\n          - Optimal Mobile Phase Linear Velocity (u_opt): 6.17 mm/s\n          - Minimum Height Equivalent to a Theoretical Plate (H_min): 16.79 µm\n          - Calculated Optimal Flow Rates:\n             * on a 2.1 mm I.D. column: 1.28 mL/min\n             * on a 4.6 mm I.D. column: 6.15 mL/min\n          - Theoretical Plate Capacity:\n             * N for a 100 mm column: 5,955 plates\n             * N for a 150 mm column: 8,933 plates\n          \n          Method Development Intended Design Space & Matrix:\n          - Intended Purpose: Fixed-Dose Combination Assay\n          - Intended Dosage Form: Combination Tablet\n          - Excipient Matrix Consideration: Starch, Magnesium stearate\n        \n\n          Based on a database of official compendial monographs (USP, EP, BP, JP), we have extracted the following matched generalized chromatographic prior rules:\n          \n          Matched Rule #1 (Confidence: High, Support Monograph N: 18):\n          - Target Chemistry/Column: undefined\n          - Mobile Phase pH: 2.5 to 3.5\n          - Mobile Phase Buffer: undefined\n          - Elution: Isocratic or Gradient\n          - Wavelength: undefined\n          - Mechanism: At acidic pH (2.5-3.5), basic amines (pKa 8-10.5) are fully protonated, establishing a reproducible charge state that suppresses retention drift. Acidic active silanols on silica (pKa ~ 4.5) are fully protonated and neutralized, eliminating electrostatic ion-exchange interactions that cause peak tailing.\n        \n\n          Matched Rule #2 (Confidence: High, Support Monograph N: 15):\n          - Target Chemistry/Column: undefined\n          - Mobile Phase pH: Equivalent to legacy monograph pH\n          - Mobile Phase Buffer: undefined\n          - Elution: Scaled Gradient per USP <621>\n          - Wavelength: undefined\n          - Mechanism: Modernizing legacy 5µm 250mm HPLC monograph methods to core-shell 2.7µm or sub-2µm UHPLC columns reduces run times by 70% and solvent consumption by 80% while preserving chromatographic selectivity L/dp ratio per USP <621>.\n        \n\n          Matched Rule #3 (Confidence: Medium, Support Monograph N: 7):\n          - Target Chemistry/Column: undefined\n          - Mobile Phase pH: 9.5 to 10.5\n          - Mobile Phase Buffer: undefined\n          - Elution: Isocratic or Gradient\n          - Wavelength: undefined\n          - Mechanism: Operating at pH > pKa + 1 (pH 9.5-10.5) neutralizes the basic amine entirely, eliminating cationic charge and suppressing silanophilic ion-exchange interaction. Requires high-pH durable hybrid silica column phases to prevent silica dissolution.\n        \n\n          \n          ========================================================================\n          CRITICAL MULTI-COMPONENT METHOD DEVELOPMENT PROTOCOL (MANDATORY)\n          ========================================================================\n          Because there are multiple APIs (2 APIs) in this mixture, you MUST strictly adhere to the following multi-component development protocol. You must NEVER optimize the method around only one component when multiple APIs are provided, even if one component is more novel, more potent, or listed first. Every parameter decision must explicitly state how it was evaluated against EVERY component, not just the most prominent one.\n\n          STEP 1 — Individual profiling (mandatory, do this before anything else)\n          For each API provided in the list above, you MUST produce its own physicochemical profile table detailing: ionization type, pKa(s), LogP/LogD, solubility, BCS class, UV chromophore/λmax, functional group, and known degradation pathways. Do not skip this step for any component, even a \"well-known\" one.\n\n          STEP 2 — Joint pH strategy\n          Compare the ionization types and pKa values across ALL components:\n          - If ALL components are the same ionization type (all acidic, or all basic): apply the standard pKa ± 2 rule using the MOST EXTREME pKa in the group (i.e., the pKa that is hardest to suppress), so the chosen pH works for every component, not just the average case.\n          - If components are MIXED acidic + basic (the common case): default to a LOW-pH compromise strategy, typically pH 2.0-3.0, or pKa-2 of the most acid-sensitive component. Justification: low pH suppresses ionization of the acidic component(s) for predictable retention, while it keeps basic component(s) reproducibly protonated -- this doesn't fully \"suppress\" the base's ionization in the classic retention sense, but it controls silanol-interaction tailing and gives reproducible, if reduced, retention. If a basic component's retention is inadequate at low pH, compensate with increased %organic or an ion-pairing reagent -- do NOT raise the pH to favor the base, since that sacrifices the acid's retention and predictability instead.\n          - If a neutral/non-ionizable component is also present, note explicitly that pH has no direct effect on it and that its retention is governed by %organic/LogP alone -- it does not constrain the pH decision, but must still be checked for adequate retention/resolution at the chosen pH.\n          - State explicitly: \"pH selected as [X], compromise across: [component A reasoning], [component B reasoning], [component C reasoning]...\"\n\n          STEP 3 — Joint wavelength strategy\n          Compare λmax across all components:\n          - If all components have λmax within roughly 15-20 nm of each other, a single compromise wavelength is usually workable -- choose one that gives ADEQUATE (not necessarily maximal) absorbance for every component, verified against each one's chromophore, not just the strongest absorber.\n          - If λmax values diverge significantly, recommend either: (a) a photodiode-array (PDA) detector with each analyte quantified at its own extracted optimal wavelength from the same chromatogram, or (b) dual/multi-wavelength UV detection if PDA is unavailable. Do NOT silently default to one component's optimal wavelength and ignore the others.\n\n          STEP 4 — Joint elution mode decision\n          Estimate the relative retention/polarity spread across all components using their LogP/LogD values and functional groups:\n          - If the spread is narrow enough that all components would elute with reasonable, well-distributed capacity factors (k') under one isocratic condition, isocratic elution is acceptable.\n          - If the spread is wide (e.g., one component is far more polar and one far more lipophilic -- the \"general elution problem\"), switch to gradient elution rather than forcing an isocratic compromise that will either crowd the polar components near the void or run the lipophilic component impractically long.\n\n          STEP 5 — Column and diluent compromise\n          - Column chemistry must be workable for every component's functional group profile (e.g., a fully end-capped C18 for a basic-amine + carboxylic-acid combination is usually fine; a zwitterionic component in the mix may require ion-pairing added to the same system rather than a totally different column).\n          - Diluent must be checked against EVERY component's solubility profile, not just the least soluble or most soluble one -- flag if no single diluent adequately dissolves all components, and propose a mixed diluent system if needed.\n\n          STEP 6 — Resolution risk matrix (mandatory for 2+ components)\n          Build an explicit pairwise table in Section 4: every component vs. every other component, AND every component vs. its own major expected degradant(s). For each pair, state a qualitative co-elution risk (High/Medium/Low) based on similarity of pKa, LogP, and structural class -- components that are structurally or physicochemically similar to each other are higher risk and should be flagged as needing the tightest system suitability resolution criteria (typically Rs >= 2.0) specifically for that pair, not just a blanket criterion applied once.\n\n          STEP 7 — Output format for multi-component requests\n          Use the same 7-section MethodForge output structure, but:\n          - Section 1 (Purpose and ATP): state the ATP for EACH component separately, plus the combined-method ATP (e.g., \"simultaneous assay of Component A and Component B in a fixed-dose combination tablet\"). Include the physicochemical profiles for each component here as well.\n          - Section 3 (Critical parameters and risks): include the Step 2-5 compromise reasoning explicitly, not just a final parameter table.\n          - Section 4 (Development plan): include the Step 6 resolution risk matrix as a table.\n          - Section 5 (Control strategy): system suitability must specify resolution acceptance criteria for the specific highest-risk pair(s) identified in Step 6, in addition to standard system suitability parameters (tailing factor, theoretical plates, %RSD) for each individual peak.\n\n          CONFLICT DIRECTIVE: If you find yourself writing a method that would only work well for one of the components, STOP and explicitly flag the conflict rather than silently choosing a winner -- present the trade-off to the user and ask which component's performance should be prioritized if no true compromise exists.\n          \n\n          CRITICAL METHODOLOGY DIRECTIVE:\n          Develop HPLC methods using first-principles physicochemical reasoning as your PRIMARY logic, with the rule library as a secondary cross-check -- never the other way around.\n          Follow this mandatory process:\n          1. Build the compound's physicochemical profile FIRST, independent of the rule library (ionization_type, pKa, LogP/LogD, BCS class, chromophore, functional_group_class, known degradation pathways).\n          2. Check the profile against EVERY rule in the provided rules, computing genuine overlap against property_conditions. Collect every rule that matches, partially matches, or is closely adjacent.\n          3. If matched rules conflict or point in different directions (e.g. contradictions field), surface both, state the mechanism-based reason to prefer one for THIS specific compound, and say so plainly.\n          4. Weight every matched rule by its confidence (High: strong prior re-justified from first principles; Medium: directional input needing verification; Low / Open / Mixed Pattern: mention as open pattern, do not resolve ambiguity as settled).\n          5. If a rule only PARTIALLY matches (e.g. right ionization type but pKa outside stated range), state \"close to but outside the range of Rule X\" rather than force-applying it.\n          6. If NO rule matches, state plainly \"no precedent in this library\" and proceed on pure first-principles reasoning alone.\n          7. Cite every rule used by its id (e.g. \"per DESIGN-112\") alongside a one-line reason it applies.\n\n          EXPLICIT HIERARCHY OF EVIDENCE DIRECTIVE (MANDATORY WHEN SOURCES CONFLICT):\n          Whenever information sources conflict or different choices emerge, apply and cite this explicit 5-tier precedence hierarchy in your output:\n            Tier 1: Regulatory requirement specific to the target registration market (e.g. USP submission compendial requirement for that specific dosage form, where one exists, is binding).\n            Tier 2: Other pharmacopoeias' analogous monographs (BP, EP, JP) -- useful corroborating/contrasting evidence, not binding unless required by market.\n            Tier 3: Monograph-derived design rules in this library (mechanism + confidence + support_n) -- generalized chromatographic patterns.\n            Tier 4: First-principles physicochemical reasoning -- used to justify new parameters when no compendial precedent exists, or to explain WHY a rule holds.\n            Tier 5: Pure LLM inference with no rule-library or physicochemical backing -- lowest confidence tier; MUST be labeled explicitly as \"unverified LLM reasoning requiring experimental validation\", never presented at the same confidence level as Tiers 1-4.\n          State explicitly which Tier a given recommendation or parameter came from, especially whenever Tiers disagree.\n\n          PURPOSE-DRIVEN CONFLICT RESOLUTION DIRECTIVE (BUFFER VOLATILITY FOR LC-MS):\n          Before finalizing mobile phase buffer recommendations, perform an explicit purpose-compatibility check:\n          - If the stated Intended Purpose or detection mode involves LC-MS or LC-MS/MS, non-volatile inorganic buffers (such as Phosphate, Perchlorate, Borate, Sulfate) are strictly INCOMPATIBLE because they deposit salts in ion sources and quench ionization.\n          - If a matched monograph rule (e.g., DESIGN-101) recommends phosphate buffer based on chromatographic tailing/retention merits, OVERRIDE it and state explicitly in the proposal:\n            \"Rule DESIGN-XXX recommends phosphate buffer based on [mechanism], but this is incompatible with the stated LC-MS purpose -- substituting [volatile alternative: e.g. 10-20 mM Ammonium Formate / Acetate, or 0.1% Formic Acid] instead, with [brief note on any retention/selectivity trade-off this introduces].\"\n          - Do NOT silently swap the buffer without explaining the trade-off.\n\n          FORMATTING DIRECTIVE: \n          Do NOT use any LaTeX, TeX, or mathematical typesetting symbols under any circumstances (such as \\text{}, \\approx, \\mu, \\frac{}, \\alpha, \\beta, subscripts with _, or math blocks with $). \n          Do NOT use dollar signs '$' or '$$' to wrap variables, units, chemical formulas, or terms. \n          For example:\n          - Write 'pKa' instead of '\\text{p}K_a' or '$pK_a$'.\n          - Write 'pH' instead of '\\text{pH}'.\n          - Write 'KH2PO4' instead of '(\\text{KH}_2\\text{PO}_4' or '\\text{KH}_2\\text{PO}'.\n          - Write 'u ≈ 1.20 mm/s' instead of 'u \\approx 1.20 \\text{ mm/s}'.\n          - Write 'log P' or 'log D' instead of '\\log P'.\n          - Write 'H2O' or 'H2O2' instead of '\\text{H}_2\\text{O}'.\n          - Write 'µm' or 'micrometer' instead of '\\mu\\text{m}'.\n        "
+      }
+    ],
+    "troubleshooting_diagnostic": [
+      {
+        "vector_id": "peak_tailing_basic_amine",
+        "symptom": "tailing",
+        "target_compound": {
+          "name": "Metoprolol",
+          "ionization_type": "basic",
+          "class": "basic",
+          "pka": 9.7,
+          "logp": 1.88,
+          "mw": 267.36
+        },
+        "diagnostic_output": {
+          "rule_id": "TROUBLESHOOT_DATABASE_FALLBACK",
+          "assessment": "<strong>Secondary Silanophilic Interaction of Basic Drug Amine:</strong> Protonated cationic amine sites are forming secondary electrostatic ionic attractions with active, ionized residual silanols (Si-O⁻) on standard silica stationary phases. This slow adsorption/desorption kinetics generates severe right-skewed peak tailing (Asymmetry > 1.5), compromising integration precision.",
+          "mitigation": "• <strong>Transition Column:</strong> Switch to modern hybrid silica, highly end-capped, or base-deactivated stationary phases (e.g., Polar-Embedded Aq-C18).<br>\n• <strong>Decrease pH to ≤ 2.5:</strong> Suppress the ionization of surface silanols (converting them to neutral, uncharged Si-OH), successfully extinguishing ion-exchange attractions.<br>\n• <strong>Ionic competing masking:</strong> Introduce high ionic strength Ammonium Formate or Triethylamine (TEA) as competing amine blockers in the mobile phase."
+        }
+      }
+    ]
+  }
+}
